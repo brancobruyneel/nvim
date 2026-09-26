@@ -147,6 +147,17 @@ return {
       local dap = require "dap"
       local dapui = require "dapui"
 
+      -- Used by neotest-jest's "dap" strategy for JavaScript/TypeScript tests
+      dap.adapters["pwa-node"] = {
+        type = "server",
+        host = "localhost",
+        port = "${port}",
+        executable = {
+          command = "js-debug",
+          args = { "${port}" },
+        },
+      }
+
       dap.listeners.after.event_initialized["dapui_config"] = dapui.open
       dap.listeners.before.event_terminated["dapui_config"] = dapui.close
       dap.listeners.before.event_exited["dapui_config"] = dapui.close

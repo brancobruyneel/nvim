@@ -109,20 +109,16 @@ return {
 
       if has_marker { "package.json" } then
         local jest_adapter = require "neotest-jest" {
-          jestCommand = "npx jest",
-          jestConfigFile = function(path)
-            local root = vim.fs.root(path, { "jest.config.js", "jest.config.ts", "package.json" })
-            for _, name in ipairs { "jest.config.js", "jest.config.ts", "jest.config.mjs", "jest.config.cjs" } do
-              local candidate = root and (root .. "/" .. name)
-              if candidate and vim.uv.fs_stat(candidate) then
-                return candidate
-              end
-            end
-            return nil
-          end,
           env = { CI = "true" },
           cwd = function(path)
             return vim.fs.root(path, { "package.json" }) or vim.fn.getcwd()
+          end,
+          -- Jest forks worker processes, which the debugger cannot attach to
+          strategy_config = function(config, args)
+            if args.strategy == "dap" then
+              table.insert(config.args, "--runInBand")
+            end
+            return config
           end,
         }
 

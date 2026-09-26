@@ -76,6 +76,8 @@
         tailwindcss-language-server
         # provides the eslint and json language servers
         vscode-langservers-extracted
+        # DAP server for debugging tests, exposes the `js-debug` binary
+        vscode-js-debug
       ];
       terraform = with pkgs; [
         # terraform-ls and conform both shell out to a terraform binary;
