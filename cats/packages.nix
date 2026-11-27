@@ -1,7 +1,9 @@
 { nixpkgs }: {
   nvim = { ... }: {
     settings = {
-      wrapRc = false;
+      # Bundled config by default so `nix run` works anywhere;
+      # set NVIM_UNWRAP to read ~/.config/nvim instead.
+      wrapRc = "NVIM_UNWRAP";
     };
     categories = {
       debug = true;
