@@ -3,6 +3,11 @@ return {
     "auto-dark-mode-nvim",
     event = "DeferredUIEnter",
     after = function(_)
+      -- On Linux it asks the desktop over D-Bus; containers and bare servers have none.
+      if vim.fn.has "linux" == 1 and vim.fn.executable "dbus-send" == 0 then
+        return
+      end
+
       local function set_theme(theme)
         if require("nvconfig").base46.theme == theme then
           return
